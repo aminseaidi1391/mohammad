@@ -2942,7 +2942,7 @@ INDEX_TEMPLATE = r"""<!DOCTYPE html>
 </section>
 
 <footer>
-  <div class="nx-footer-mark">NEXORA</div>
+  <div class="nx-footer-mark">AMIN</div>
   <div>{{ t.footer_made }} <span class="heart">♥</span> {{ t.footer_by }} {{ r.name }}</div>
   <div class="nx-footer-sign">✦ Crafted with intention · {{ r.name }}</div>
 </footer>
