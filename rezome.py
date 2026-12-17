@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-choob_mobile_optimized.py — NEXORA STUDIO NEXUS PRO
-همه ۲۰ قابلیت ظاهری پیاده‌سازی شده + بهینه‌سازی کامل موبایل
-اجرا: pip install Flask && python choob_mobile_optimized.py
+amin_100_features_mobile.py — NEXORA STUDIO NEXUS PRO
+۱۰۰ قابلیت بصری افزوده‌شده + بهینه‌سازی چیدمان و حرکت برای موبایل
+اجرا: pip install Flask && python amin_100_features_mobile.py
 """
 from flask import Flask, render_template_string, request, jsonify, Response
 import os, csv, re, secrets
@@ -305,6 +305,154 @@ RESUME = {
                 "telegram_label": "@Amin_handala"},
   },
 }
+
+
+# ============================================================ 100 VISUAL FEATURES CATALOG
+# All 100 demos are rendered into the page; previews are CSS-only for low mobile cost.
+FEATURE_GROUPS_RAW = [
+    ("فضاهای سینمایی", "Cinematic Atmospheres", "scene", [
+        ("شفق قطبی", "Aurora atmosphere", "پس‌زمینهٔ رنگی متحرک با نوارهای نور", "Animated aurora ribbons and ambient color"),
+        ("ذرات نورانی سه‌بعدی", "Glowing particles", "نقاط نورانی شناور در عمق صحنه", "Depth-styled glowing particle field"),
+        ("کهکشان متحرک", "Moving galaxy", "هستهٔ کهکشانی و مدارهای ستاره‌ای", "Galaxy core with orbital star trails"),
+        ("موج انرژی دیجیتالی", "Digital energy waves", "لایه‌های موجی با گرادیان نئونی", "Layered neon energy-wave bands"),
+        ("مکعب‌های شناور", "Floating cubes", "مکعب‌های سه‌بعدی با سایهٔ رنگی", "Floating dimensional cubes with colored shadows"),
+        ("باران دیجیتالی", "Digital rain", "ردیف‌های عمودی نور و کد", "Vertical light and code-rain columns"),
+        ("شبکهٔ نورانی متصل", "Connected light network", "گره‌ها و خطوط ارتباطی درخشان", "Connected glowing nodes and links"),
+        ("پرتو لیزری", "Laser beams", "پرتوهای مورب و متقاطع", "Crossing diagonal laser beams"),
+        ("سیارهٔ هولوگرافیک", "Holographic planet", "کرهٔ نورانی با حلقه‌های مداری", "Luminous planet with orbital rings"),
+        ("مایع کرومی", "Chrome liquid", "توده‌های براق و سیال با بازتاب رنگی", "Glossy liquid-metal forms with color reflections"),
+    ]),
+    ("هویت و معرفی شخصی", "Identity & Personal Presence", "identity", [
+        ("پرترهٔ هولوگرافیک", "Holographic portrait", "قاب پرتره با هاله و انعکاس رنگی", "Portrait frame with holographic glow"),
+        ("نشان هویتی سه‌بعدی", "3D identity emblem", "نشان برجسته با حلقهٔ نور", "Raised identity emblem with a light ring"),
+        ("کارت شناسایی دیجیتال", "Digital ID card", "کارت معرفی با نام و شناسه", "Digital profile card with name and ID"),
+        ("نام سه‌بعدی نورانی", "Glowing 3D name", "تایپوگرافی برجسته با نور نئونی", "Raised typography with neon lighting"),
+        ("اسکنر پروفایل", "Profile scanner", "خط اسکن روی کارت و وضعیت اسکن", "Scanning line and profile scan status"),
+        ("قاب چرخان", "Rotating frame", "قاب چندلایه با جلوهٔ چرخش", "Multi-layer frame with rotation styling"),
+        ("امضای دیجیتال متحرک", "Animated digital signature", "امضای درخشان با خط حرکت", "Glowing signature with a moving stroke"),
+        ("کارت آمار شناور", "Floating statistics card", "آمار کلیدی در کارت شناور", "Floating card for key profile statistics"),
+        ("شبکهٔ اجتماعی مداری", "Orbital social network", "آیکون‌های ارتباطی در مدار", "Social icons arranged on orbital paths"),
+        ("صحنهٔ معرفی سینمایی", "Cinematic intro stage", "صحنهٔ معرفی با نورافکن و نشان", "Introduction stage with spotlight and badge"),
+    ]),
+    ("چیدمان و ساختار صفحه", "Layouts & Page Composition", "layout", [
+        ("چیدمان نامتقارن", "Asymmetric layout", "ترکیب کارت‌های نامتقارن و برجسته", "Offset layout with varied card sizes"),
+        ("صفحهٔ دو نیمه‌ای", "Split-screen layout", "تقسیم دیداری صفحه به دو بخش", "Two-part split composition"),
+        ("پنل‌های شناور", "Floating panels", "پنل‌های لایه‌ای با عمق بصری", "Layered panels with visual depth"),
+        ("بنتو گرید", "Bento grid", "شبکهٔ ماژولار با اندازه‌های متفاوت", "Modular grid with varied tile sizes"),
+        ("مرزبندی مورب", "Diagonal dividers", "مرزهای مورب بین بخش‌ها", "Angled separators between content blocks"),
+        ("لایه‌های عمقی", "Depth layers", "کارت‌های روی‌هم با سایهٔ نرم", "Stacked layers with soft depth shadows"),
+        ("نوار کناری پیشرفته", "Advanced sidebar", "منوی عمودی با وضعیت فعال", "Vertical navigation with active state"),
+        ("بخش‌های افقی", "Horizontal sections", "ردیف‌های پیمایشیِ محتوای برجسته", "Horizontal content rail"),
+        ("طراحی مجلهٔ دیجیتال", "Digital magazine", "چیدمان تحریریه‌ای با تیتر بزرگ", "Editorial layout with prominent headline"),
+        ("ویجت شناور", "Floating widgets", "ویجت‌های کوچک روی لایهٔ صفحه", "Compact widgets on a separate page layer"),
+    ]),
+    ("ویترین پروژه‌ها", "Project Showcase", "project", [
+        ("کارت سه‌بعدی پروژه", "3D project cards", "کارت پروژه با عمق و لبهٔ نورانی", "Project card with depth and glowing edge"),
+        ("پیش‌نمایش مرورگر", "Browser preview", "نمای پروژه داخل قاب مرورگر", "Project displayed inside a browser frame"),
+        ("تصاویر آشکارشونده", "Reveal project imagery", "تصویر پروژه با لایهٔ آشکارسازی", "Project image with a reveal overlay"),
+        ("گالری ماسونری", "Masonry gallery", "چیدمان تصویری با ارتفاع‌های متفاوت", "Gallery tiles with varied heights"),
+        ("اسلایدر سینمایی", "Cinematic slider", "قاب اسلاید با کنترل‌های قبلی و بعدی", "Cinematic slide frame and navigation controls"),
+        ("مکعب پروژهٔ چرخان", "Rotating project cube", "مکعب چندوجهی برای معرفی پروژه", "Multi-face cube for project highlights"),
+        ("برچسب وضعیت پروژه", "Project status badges", "برچسب‌های زنده، تکمیل‌شده و درحال‌کار", "Live, completed, and in-progress status tags"),
+        ("معرفی تمام‌صفحه", "Full-screen project feature", "قاب عریض برای معرفی یک پروژه", "Wide showcase panel for a featured project"),
+        ("مقایسهٔ قبل و بعد", "Before-and-after comparison", "اسلایدر مقایسهٔ دو وضعیت", "Interactive comparison range control"),
+        ("تصاویر سه‌بعدی شناور", "Floating 3D project images", "تصاویر لایه‌ای با افکت شناوری", "Layered project imagery with floating depth"),
+    ]),
+    ("مهارت‌ها و آمار", "Skills & Statistics", "data", [
+        ("میلهٔ مهارت سه‌بعدی", "3D skill bars", "نوارهای مهارت با حجم و گرادیان", "Dimensional skill bars with gradients"),
+        ("نمودار راداری", "Radar chart", "نمای چندمحورهٔ مهارت‌ها", "Multi-axis skill profile preview"),
+        ("نمودار دایره‌ای", "Circular chart", "حلقهٔ درصدی با نشانگر مرکزی", "Circular percentage ring with center label"),
+        ("شمارندهٔ عددی", "Animated number counter", "عدد برجسته با واحد و روند", "Prominent statistic with trend indicator"),
+        ("دیوار لوگوی فناوری", "Technology logo wall", "شبکهٔ نشان‌های فناوری", "Grid of technology badges"),
+        ("ویترین دستاوردها", "Achievement showcase", "مدال‌ها و امتیازهای برجسته", "Featured medals and milestone markers"),
+        ("خط زمانی تصویری", "Visual timeline", "مراحل مسیر با نقاط متصل", "Milestones joined on a visual timeline"),
+        ("نقشهٔ ارتباط مهارت‌ها", "Skill connection map", "پیوند مهارت‌ها در یک گراف", "Connected skill graph"),
+        ("حلقه‌های پیشرفت چندگانه", "Multiple progress rings", "چند شاخص درصدی در کنار هم", "Multiple progress indicators in one panel"),
+        ("مدال سه‌بعدی", "3D medal", "مدال برجسته با روبان رنگی", "Raised medal with a colored ribbon"),
+    ]),
+    ("تعاملات و کنترل‌ها", "Interactions & Controls", "interaction", [
+        ("دکمهٔ مغناطیسی", "Magnetic button", "دکمهٔ واکنش‌گرا با حالت فعال", "Responsive button with active feedback"),
+        ("موج نوری کلیک", "Click light wave", "حلقهٔ موجی هنگام لمس", "Light ripple feedback on tap"),
+        ("اعلان شیشه‌ای", "Glass notification", "اعلان کوچک با نشان وضعیت", "Compact glass-style status notification"),
+        ("نشانگر سفارشی نورانی", "Glowing custom pointer", "نشانگر تزئینی مناسب دسکتاپ", "Decorative glowing pointer for desktop"),
+        ("پنل برگردان سه‌بعدی", "3D flip panel", "کارت دوطرفه با کلیک", "Click-to-flip two-sided card"),
+        ("پنل بازشونده", "Cinematic accordion", "بخش جزئیات قابل باز و بسته شدن", "Expandable details panel"),
+        ("منوی شعاعی", "Radial menu", "دکمه‌های دور یک مرکز", "Actions arranged around a central control"),
+        ("پنجرهٔ فرمان سریع", "Quick command window", "پنجرهٔ فرمان با گزینه‌های سریع", "Quick command palette with shortcuts"),
+        ("راهنمای هولوگرافیک", "Holographic tooltip", "راهنمای شناور کنار کنترل", "Floating contextual hint"),
+        ("منوی گسترش‌یابنده", "Expandable menu", "فهرست جمع‌وجور با بازشدن تعاملی", "Compact menu that expands on interaction"),
+    ]),
+    ("اعتبار و شبکهٔ اجتماعی", "Social Proof & Community", "social", [
+        ("دیوار لوگوی همکاران", "Partner logo wall", "شبکهٔ نشان‌های همکاران", "Grid of partner-style brand marks"),
+        ("کارت نظرات سه‌بعدی", "3D testimonial cards", "کارت نقل‌قول با عمق بصری", "Depth-styled review cards"),
+        ("گالری ویدئویی نظرات", "Video testimonial gallery", "قاب‌های ویدئویی نمونه", "Video-style testimonial frames"),
+        ("ویترین گواهینامه‌ها", "Certificate showcase", "کارت گواهی با مهر برجسته", "Certificate card with a seal"),
+        ("دیوار شبکه‌های اجتماعی", "Social links wall", "آیکون‌های شبکه‌های اجتماعی", "Social platform icon wall"),
+        ("نمایش گرافیکی امتیاز", "Visual rating display", "ستاره‌ها و نوار امتیاز", "Stars and rating bar"),
+        ("آواتارهای شناور", "Floating avatars", "آواتارهای هم‌پوشان", "Overlapping community avatars"),
+        ("دیوار موفقیت", "Achievement wall", "کاشی‌های دستاورد و رکورد", "Milestone and achievement tiles"),
+        ("نقشهٔ همکاری‌ها", "Collaboration map", "ارتباط افراد و پروژه‌ها", "People-to-project connection map"),
+        ("نقل‌قول متحرک", "Animated quote", "نقل‌قول برجسته با تأکید متغیر", "Featured quote with animated emphasis"),
+    ]),
+    ("ارتباط و تماس", "Contact & Communication", "contact", [
+        ("فرم هولوگرافیک", "Holographic form", "فرم تماس با حاشیهٔ درخشان", "Contact form with a luminous frame"),
+        ("پاکت سه‌بعدی", "3D envelope", "پاکت نامه با لایه و سایه", "Layered envelope illustration"),
+        ("کارت ارتباطی شناور", "Floating contact card", "کارت ایمیل و پیام‌رسان", "Floating email and messenger card"),
+        ("نشان وضعیت آنلاین", "Online status badge", "وضعیت آنلاین با نقطهٔ سبز", "Online state with a live indicator"),
+        ("انیمیشن ارسال پیام", "Message-sent animation", "نمایش بصری ارسال موفق", "Visual confirmation of a sent message"),
+        ("حلقهٔ لینک‌های ارتباطی", "Contact link orbit", "کانال‌های ارتباطی روی مدار", "Contact channels arranged around a ring"),
+        ("کرهٔ جغرافیایی", "Geographic globe", "کرهٔ مینیمال با مسیرهای ارتباطی", "Minimal globe with connection routes"),
+        ("ویترین QR نورانی", "Neon QR showcase", "کادر نمایشی QR برای لینک تماس", "Neon QR-style contact-link panel"),
+        ("ویجت گفت‌وگوی شناور", "Floating chat widget", "پنجرهٔ گفت‌وگوی بازشونده", "Expandable mini chat window"),
+        ("کارت ویزیت دیجیتال", "Digital business card", "کارت تماس با دکمهٔ کپی", "Contact card with copy action"),
+    ]),
+    ("جلوه‌های ویژه", "Special Visual Effects", "art", [
+        ("خطای رنگی کروماتیک", "Chromatic aberration", "لبه‌های رنگی چندلایه", "Layered colored edge separation"),
+        ("شیشهٔ مایع", "Liquid glass", "پنل شفاف با انعکاس نرم", "Translucent glass-like surface"),
+        ("عبور نور از کارت", "Light sweep", "پرتو عبوری روی سطح کارت", "Light beam sweeping over a card"),
+        ("حاشیهٔ نورانی متغیر", "Dynamic glowing border", "لبهٔ گرادیانی با تغییر رنگ", "Color-shifting gradient border"),
+        ("انعکاس هولوگرافیک", "Holographic reflection", "بازتاب چندرنگ روی پنل", "Multicolor holographic reflection"),
+        ("اشکال ژله‌ای", "Jelly shapes", "فرم‌های نرم و گرد با سایه", "Soft rounded forms with depth"),
+        ("منظرهٔ سیمی سه‌بعدی", "3D wireframe landscape", "شبکهٔ سه‌بعدی خطی", "Dimensional wireframe grid"),
+        ("خطوط اسکن", "Scan lines", "خطوط افقی اسکن", "Horizontal scanning lines"),
+        ("نوشتهٔ کرومی", "Chrome typography", "حروف فلزی با گرادیان", "Metallic gradient lettering"),
+        ("درخشش لنز", "Lens flare", "درخشش نقطه‌ای و پرتو نور", "Focused light flare and beam"),
+    ]),
+    ("نمای موبایل و دسکتاپ", "Mobile & Desktop Experiences", "device", [
+        ("طراحی اختصاصی موبایل", "Dedicated mobile layout", "چیدمان فشرده و مناسب انگشت", "Compact touch-first composition"),
+        ("نوار پایین موبایل", "Mobile bottom navigation", "منوی پایین با آیتم فعال", "Bottom navigation with active item"),
+        ("حالت اپلیکیشن", "App-like mode", "قاب شبیه اپ با نوار وضعیت", "App shell with a status bar"),
+        ("پنل چندستونهٔ دسکتاپ", "Desktop multi-column panel", "چیدمان عریض چندستونه", "Wide multi-column desktop layout"),
+        ("نمایش داخل دستگاه", "Device mockup", "پیش‌نمایش در قاب گوشی و لپ‌تاپ", "Preview inside phone and laptop frames"),
+        ("حالت تمام‌صفحه", "Fullscreen mode", "دکمهٔ ورود به نمایش تمام‌صفحه", "Control for fullscreen presentation"),
+        ("کارت‌های انباشتهٔ موبایل", "Stacked mobile cards", "کارت‌های لایه‌ای عمودی", "Vertically stacked mobile cards"),
+        ("پیش‌نمایش موبایل و دسکتاپ", "Responsive split preview", "مقایسهٔ دو اندازهٔ صفحه", "Side-by-side viewport comparison"),
+        ("گالری تمام‌صفحه", "Fullscreen gallery", "قاب گالری عریض با کنترل", "Wide gallery view with a control"),
+        ("انتقال سینمایی بین بخش‌ها", "Cinematic section transitions", "نمونهٔ گذار نرم بین بخش‌ها", "Soft transitions between page sections"),
+    ]),
+]
+
+FEATURE_GROUPS = []
+_feature_number = 1
+for _fa_group, _en_group, _kind, _items in FEATURE_GROUPS_RAW:
+    _group_items = []
+    for _fa_title, _en_title, _fa_desc, _en_desc in _items:
+        _group_items.append({
+            "number": _feature_number,
+            "title": _fa_title,
+            "title_en": _en_title,
+            "desc": _fa_desc,
+            "desc_en": _en_desc,
+        })
+        _feature_number += 1
+    FEATURE_GROUPS.append({
+        "id": str(len(FEATURE_GROUPS) + 1),
+        "kind": _kind,
+        "title": _fa_group,
+        "title_en": _en_group,
+        "items": _group_items,
+    })
+
 
 FAVICON_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -1049,6 +1197,156 @@ footer{position:relative;padding:60px 20px 40px;color:var(--muted);font-size:.9r
   .project-thumb{height:60px!important;font-size:32px!important;background:#f0f0f0!important}
   .project-thumb::before{display:none!important}
 }
+
+/* ============ 100-FEATURE VISUAL LAB ============ */
+.visual-lab-section{max-width:1280px;margin:0 auto;padding:110px 24px 100px;position:relative}
+.visual-lab-section::before{content:"";position:absolute;inset:7% -8vw auto;height:420px;pointer-events:none;
+  background:radial-gradient(ellipse at 20% 30%,rgba(99,102,241,.12),transparent 55%),
+             radial-gradient(ellipse at 80% 40%,rgba(236,72,153,.10),transparent 55%);z-index:-1}
+.fx-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:30px 0 14px}
+.fx-search-wrap{display:flex;align-items:center;gap:10px;max-width:520px;flex:1;padding:11px 16px;
+  background:var(--bg-2);border:1px solid var(--border);border-radius:14px;color:var(--accent-4)}
+.fx-search-wrap span{font-size:25px;line-height:1}
+.fx-search-wrap input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:13px}
+.fx-search-wrap input::placeholder{color:var(--muted)}
+.fx-result-count{font:700 12px var(--font-mono);color:var(--accent-4);padding:10px 13px;border:1px solid var(--border);border-radius:12px;white-space:nowrap}
+.fx-filter-row{display:flex;gap:8px;overflow-x:auto;padding:4px 1px 14px;scrollbar-width:thin}
+.fx-filter-row button{flex:0 0 auto;border:1px solid var(--border);border-radius:999px;padding:8px 13px;background:var(--card);color:var(--muted);font:600 12px var(--font-body);cursor:pointer;touch-action:manipulation}
+.fx-filter-row button.active{color:#fff;border-color:transparent;background:linear-gradient(120deg,var(--accent-1),var(--accent-3));box-shadow:0 6px 18px var(--shadow)}
+.fx-group{margin-top:34px;content-visibility:auto;contain-intrinsic-size:auto 1040px}
+.fx-group-heading{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid var(--border)}
+.fx-group-index{width:42px;height:42px;display:grid;place-items:center;flex:0 0 auto;border-radius:13px;
+  background:linear-gradient(135deg,var(--accent-1),var(--accent-3));color:#fff;font:800 14px var(--font-mono);box-shadow:0 7px 22px var(--shadow)}
+.fx-group-heading h3{font-size:clamp(1rem,2vw,1.35rem);font-weight:800}
+.fx-group-heading p{font-size:11px;color:var(--muted);margin-top:2px}
+.fx-group-total{margin-inline-start:auto;color:var(--accent-4);font:700 11px var(--font-mono);white-space:nowrap}
+.fx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fx-card{min-width:0;position:relative;padding:12px;border-radius:19px;border:1px solid var(--border);
+  background:linear-gradient(145deg,var(--bg-2),var(--card));overflow:hidden;isolation:isolate;
+  transition:border-color .22s,transform .22s,box-shadow .22s;contain:layout paint}
+.fx-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.0;pointer-events:none;
+  background:radial-gradient(circle at 90% 0%,rgba(168,85,247,.18),transparent 52%);transition:opacity .25s}
+.fx-card:hover{border-color:var(--border-h);transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.18)}
+.fx-card:hover::before{opacity:1}
+.fx-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.fx-number{font:800 11px var(--font-mono);color:var(--accent-4);letter-spacing:.08em}
+.fx-mini-status{font:700 9px var(--font-mono);color:var(--muted);letter-spacing:.04em;display:flex;gap:6px;align-items:center}
+.fx-mini-status i{width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}
+.fx-preview{height:112px;border-radius:13px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(99,102,241,.13),rgba(168,85,247,.10),rgba(34,211,238,.08));
+  border:1px solid rgba(255,255,255,.06);margin-bottom:11px;isolation:isolate}
+.fx-card-copy h4{font-size:13px;font-weight:800;line-height:1.6;margin-bottom:3px}
+.fx-card-copy p{font-size:10.5px;line-height:1.8;color:var(--muted);min-height:38px}
+.fx-card-action{display:inline-flex;align-items:center;gap:9px;margin-top:7px;padding:6px 10px;border-radius:9px;
+  background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.25);color:var(--accent-4);font:700 10px var(--font-body);cursor:pointer}
+.fx-card.is-active{border-color:var(--accent-2);box-shadow:0 0 0 2px rgba(168,85,247,.12),0 14px 30px var(--shadow)}
+.fx-card.is-active .fx-preview{filter:saturate(1.35);background:linear-gradient(135deg,rgba(99,102,241,.28),rgba(236,72,153,.2))}
+.fx-empty{padding:36px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:16px}
+/* Preview family: scene */
+.fx-preview-scene{background:radial-gradient(ellipse at 50% 115%,rgba(34,211,238,.34),transparent 52%),linear-gradient(125deg,#10143a,#1c1240 55%,#241034)}
+.scene-orb{position:absolute;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#67e8f9 13%,#6366f1 48%,#26104a 78%);box-shadow:0 0 28px rgba(34,211,238,.55)}
+.scene-ring{position:absolute;width:100px;height:34px;border:1px solid rgba(196,181,253,.8);border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 13px rgba(168,85,247,.5)}
+.scene-wave{position:absolute;left:-10%;right:-10%;bottom:10px;height:24px;border-top:2px solid rgba(34,211,238,.65);border-radius:50%;transform:rotate(-8deg);box-shadow:0 -8px 18px rgba(34,211,238,.18)}
+.scene-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 9px #fff}
+.scene-stars i:nth-child(1){left:13%;top:22%}.scene-stars i:nth-child(2){left:27%;top:70%}.scene-stars i:nth-child(3){right:17%;top:25%}.scene-stars i:nth-child(4){right:30%;bottom:18%}.scene-stars i:nth-child(5){left:45%;top:12%}
+.scene-cube{position:absolute;right:16%;top:18%;width:18px;height:18px;border:1px solid #a5b4fc;transform:rotate(35deg) skew(-8deg);box-shadow:0 0 14px #818cf8}
+.scene-beam{position:absolute;left:0;top:20%;width:100%;height:1px;background:linear-gradient(90deg,transparent,#67e8f9,transparent);transform:rotate(-13deg);box-shadow:0 0 10px #67e8f9}
+/* identity */
+.fx-preview-identity{background:radial-gradient(circle at 50% 50%,rgba(168,85,247,.24),transparent 52%),linear-gradient(140deg,#101527,#21143a)}
+.id-avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px;background:linear-gradient(135deg,var(--accent-1),var(--accent-3));box-shadow:0 0 0 5px rgba(168,85,247,.13),0 0 26px rgba(168,85,247,.5);z-index:2}
+.id-orbit{position:absolute;width:82px;height:34px;border:1px solid rgba(34,211,238,.65);border-radius:50%;transform:rotate(28deg)}
+.id-orbit-b{width:100px;height:49px;border-color:rgba(236,72,153,.5);transform:rotate(-35deg)}
+.id-name{position:absolute;bottom:8px;left:12px;font:900 12px var(--font-mono);letter-spacing:.18em;color:#fff;text-shadow:0 0 10px var(--accent-2)}
+.id-lines{position:absolute;right:14px;bottom:12px;display:flex;flex-direction:column;gap:4px;width:45px}.id-lines i{height:3px;border-radius:4px;background:rgba(255,255,255,.5)}.id-lines i:nth-child(2){width:70%}.id-lines i:nth-child(3){width:45%}
+.id-chip{position:absolute;top:9px;right:10px;font:7px var(--font-mono);color:#a5f3fc}
+/* layouts */
+.fx-preview-layout{padding:12px;background:linear-gradient(145deg,#10152b,#17122b)}
+.layout-mini{width:82%;height:76%;display:grid;grid-template-columns:1.2fr .8fr 1fr;grid-template-rows:1fr .7fr;gap:5px}
+.layout-mini i{border-radius:5px;background:linear-gradient(135deg,rgba(99,102,241,.85),rgba(168,85,247,.55));border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px rgba(255,255,255,.15)}
+.layout-mini i:nth-child(1){grid-column:span 2}.layout-mini i:nth-child(4){grid-column:span 2;background:linear-gradient(135deg,rgba(34,211,238,.55),rgba(99,102,241,.55))}
+.layout-float{position:absolute;right:8px;top:8px;background:rgba(236,72,153,.85);color:#fff;border-radius:6px;padding:3px 7px;font:7px var(--font-mono)}
+/* projects */
+.fx-preview-project{background:radial-gradient(ellipse at 50% 100%,rgba(99,102,241,.22),transparent 65%),#0b1020}
+.project-browser{width:78%;height:76%;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#10172b;position:relative;padding:12px 8px 7px;box-shadow:0 9px 22px rgba(0,0,0,.32)}
+.browser-dots{position:absolute;top:5px;left:7px;display:flex;gap:3px}.browser-dots i{width:4px;height:4px;border-radius:50%;background:#fb7185}.browser-dots i:nth-child(2){background:#fbbf24}.browser-dots i:nth-child(3){background:#34d399}
+.browser-hero{height:49%;border-radius:4px;background:linear-gradient(120deg,var(--accent-1),var(--accent-3),var(--accent-4));opacity:.9}
+.browser-lines{display:flex;gap:4px;flex-direction:column;margin-top:6px}.browser-lines i{height:3px;width:80%;background:rgba(255,255,255,.33);border-radius:4px}.browser-lines i:nth-child(2){width:60%}.browser-lines i:nth-child(3){width:40%}
+.browser-chip{position:absolute;right:8px;bottom:7px;color:#a5f3fc;font:7px var(--font-mono)}
+/* data */
+.fx-preview-data{background:linear-gradient(135deg,#0c1628,#171333)}
+.data-ring{width:65px;height:65px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent-4) 0 72%,rgba(255,255,255,.1) 72% 100%);position:relative;color:#fff;font:800 13px var(--font-mono)}
+.data-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#12162a}.data-ring span{position:relative;z-index:1}
+.data-bars{position:absolute;right:14%;bottom:13px;height:43px;display:flex;align-items:end;gap:4px}.data-bars i{width:5px;border-radius:4px 4px 1px 1px;background:linear-gradient(0deg,var(--accent-1),var(--accent-4));height:35%}.data-bars i:nth-child(2){height:65%}.data-bars i:nth-child(3){height:45%}.data-bars i:nth-child(4){height:90%}.data-bars i:nth-child(5){height:58%}.data-bars i:nth-child(6){height:78%}
+.data-spark{position:absolute;left:14%;top:20px;width:52px;height:24px;border-bottom:2px solid #f0abfc;border-radius:50%;transform:rotate(-17deg)}
+/* interaction */
+.fx-preview-interaction{flex-direction:column;gap:10px;background:radial-gradient(circle,rgba(168,85,247,.2),transparent 68%),#111329}
+.fx-demo-button{border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:8px 18px;color:#fff;font:700 11px var(--font-body);background:linear-gradient(120deg,var(--accent-1),var(--accent-3));box-shadow:0 5px 18px var(--shadow);cursor:pointer;touch-action:manipulation}
+.fx-demo-button:active{transform:scale(.95)}.interaction-pills{display:flex;gap:5px}.interaction-pills i{width:22px;height:5px;border-radius:8px;background:rgba(255,255,255,.24)}.interaction-pills i:first-child{background:var(--accent-4)}
+.interaction-toggle{width:32px;height:17px;border-radius:20px;background:rgba(34,211,238,.32);padding:2px;align-self:flex-end;margin-right:17%}.interaction-toggle span{display:block;width:13px;height:13px;border-radius:50%;background:#67e8f9;margin-left:auto}
+/* social */
+.fx-preview-social{flex-direction:column;gap:8px;background:linear-gradient(140deg,#1b1430,#101b32)}
+.social-avatars{display:flex;align-items:center;justify-content:center}.social-avatars i{font-style:normal;width:31px;height:31px;border-radius:50%;display:grid;place-items:center;margin-left:-6px;border:2px solid #17142c;background:linear-gradient(135deg,var(--accent-1),var(--accent-3));color:white;font:800 10px var(--font-body)}.social-avatars i:nth-child(2){background:linear-gradient(135deg,#0891b2,#6366f1)}.social-avatars i:nth-child(3){background:linear-gradient(135deg,#db2777,#9333ea)}.social-avatars i:nth-child(4){background:#26334e}
+.social-stars{font-size:11px;letter-spacing:3px;color:#fbbf24}.social-quote{font-size:9px;color:#e9d5ff;border:1px solid rgba(216,180,254,.3);border-radius:8px;padding:3px 12px}
+/* contact */
+.fx-preview-contact{background:radial-gradient(circle at 50% 50%,rgba(34,211,238,.15),transparent 60%),#101728}
+.contact-orbit{width:73px;height:73px;border:1px solid rgba(34,211,238,.45);border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 20px rgba(34,211,238,.12)}
+.contact-orbit i,.contact-orbit b,.contact-orbit em{position:absolute;display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#202548;border:1px solid rgba(255,255,255,.14);color:#fff;font-style:normal;font-size:13px}.contact-orbit i{top:-8px}.contact-orbit b{right:-9px;bottom:7px}.contact-orbit em{left:-9px;bottom:7px}
+.contact-lines{position:absolute;left:13px;bottom:17px;display:flex;gap:4px;flex-direction:column}.contact-lines i{width:34px;height:4px;border-radius:5px;background:rgba(255,255,255,.35)}.contact-lines i:nth-child(2){width:23px}
+.contact-live{position:absolute;right:10px;top:10px;font:7px var(--font-mono);color:#6ee7b7}
+/* special art */
+.fx-preview-art{background:radial-gradient(circle at 15% 90%,rgba(34,211,238,.2),transparent 35%),linear-gradient(135deg,#0c1020,#211238)}
+.art-blob{position:absolute;width:74px;height:54px;border-radius:47% 53% 59% 41%/45% 39% 61% 55%;background:linear-gradient(135deg,#22d3ee,#6366f1 52%,#ec4899);filter:drop-shadow(0 8px 13px rgba(99,102,241,.36));transform:rotate(-20deg)}
+.art-blob-b{width:45px;height:68px;right:18%;top:13%;background:linear-gradient(145deg,#f0abfc,#7c3aed,#22d3ee);transform:rotate(32deg);opacity:.78}
+.art-grid{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:17px 17px;mask-image:linear-gradient(90deg,transparent,#000)}
+.art-scan{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#67e8f9;box-shadow:0 0 14px #67e8f9;opacity:.7}.art-glint{position:absolute;left:20%;top:17%;color:#fff;font-size:22px;text-shadow:0 0 13px #fff}
+/* devices */
+.fx-preview-device{background:radial-gradient(ellipse at 50% 90%,rgba(99,102,241,.2),transparent 60%),#0c1325}
+.device-laptop{width:105px;height:67px;border:3px solid #a5b4fc;border-bottom-width:6px;border-radius:7px 7px 4px 4px;position:absolute;left:16%;top:19%;background:#151b35;box-shadow:0 7px 18px rgba(0,0,0,.3)}
+.device-laptop::after{content:"";position:absolute;height:4px;bottom:-9px;left:-8px;right:-8px;border-radius:2px 2px 8px 8px;background:#818cf8}
+.device-screen{padding:9px 6px;display:flex;gap:4px;flex-direction:column}.device-screen i{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--accent-1),var(--accent-3));width:75%}.device-screen i:nth-child(2){width:90%;opacity:.5}.device-screen i:nth-child(3){width:50%;opacity:.35}
+.device-phone{position:absolute;right:18%;top:10%;height:83px;width:43px;border:3px solid #c4b5fd;border-radius:9px;background:#17132f;box-shadow:0 7px 18px rgba(0,0,0,.3);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:7px}
+.device-phone i{height:26px;border-radius:4px;background:linear-gradient(135deg,var(--accent-1),var(--accent-3))}.device-phone b{height:4px;width:15px;border-radius:4px;background:#c4b5fd;align-self:center}
+/* per-card variation so all 100 previews do not look cloned */
+.fx-card:nth-child(3n) .fx-preview{filter:hue-rotate(18deg)}
+.fx-card:nth-child(4n) .fx-preview{background-color:rgba(34,211,238,.07)}
+.fx-card:nth-child(5n) .fx-preview{border-color:rgba(236,72,153,.2)}
+.fx-card:nth-child(7n) .fx-preview{box-shadow:inset 0 0 28px rgba(168,85,247,.12)}
+.fx-card:nth-child(9n) .fx-preview{border-radius:22px 10px 22px 10px}
+.fx-card:nth-child(10n+2) .fx-preview{transform:perspective(500px) rotateX(1deg)}
+.fx-card.is-filtered{display:none}
+@keyframes fxPulse{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+.scene-orb,.art-glint{animation:fxPulse 5s ease-in-out infinite}
+@media (max-width:1000px){.fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .visual-lab-section{padding:70px 14px 72px}
+  .fx-toolbar{margin-top:22px;gap:8px}.fx-search-wrap{padding:9px 11px}.fx-search-wrap input{font-size:12px}
+  .fx-result-count{font-size:10px;padding:9px}
+  .fx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fx-card{padding:8px;border-radius:14px}
+  .fx-preview{height:82px;border-radius:10px;margin-bottom:8px}
+  .fx-card-copy h4{font-size:11px;line-height:1.55}.fx-card-copy p{font-size:9px;line-height:1.65;min-height:45px}
+  .fx-mini-status{font-size:7px}.fx-number{font-size:9px}
+  .fx-group{margin-top:25px;contain-intrinsic-size:auto 820px}
+  .fx-group-heading{gap:9px}.fx-group-index{width:34px;height:34px;border-radius:10px;font-size:11px}
+  .fx-group-heading p{font-size:9px}.fx-group-total{font-size:9px}
+  .fx-filter-row button{font-size:10px;padding:7px 10px}
+  .device-laptop{transform:scale(.8);transform-origin:left center}.device-phone{transform:scale(.82);transform-origin:right center}
+}
+@media (hover:none),(pointer:coarse){
+  .fx-card:hover{transform:none;box-shadow:none}
+  .fx-card{transition:border-color .15s}
+  .fx-preview-scene .scene-orb,.fx-preview-art .art-glint{animation:none}
+}
+@media (max-width:768px),(pointer:coarse){
+  .fx-card,.fx-preview{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .visual-lab-section::before{display:none}
+  .fx-card::before{display:none}
+  .fx-preview{box-shadow:none!important}
+}
+@media (prefers-reduced-motion:reduce){.scene-orb,.art-glint{animation:none!important}.fx-card,.fx-preview{transition:none!important}}
+
+html.page-paused *,html.page-paused *::before,html.page-paused *::after{animation-play-state:paused!important}
+
 """
 
 # ============================================================ HTML TEMPLATE
@@ -1107,6 +1405,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <a href="#skills" class="nav-link">{{t.nav_skills}}</a>
   <a href="#experience" class="nav-link">{{t.nav_experience}}</a>
   <a href="#projects" class="nav-link">{{t.nav_projects}}</a>
+  <a href="#visual-lab" class="nav-link">✨ {{'ویترین جلوه‌ها' if lang=='fa' else 'Visual Lab'}}</a>
   <a href="#testimonials" class="nav-link">{{t.nav_testimonials}}</a>
   <a href="#contact" class="nav-link">{{t.nav_contact}}</a>
   <a href="?lang={{'en' if lang=='fa' else 'fa'}}" class="nav-link">{{t.lang_switch}}</a>
@@ -1116,6 +1415,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <a href="#about" data-section="about"><span class="ico">👤</span>{{t.nav_about}}</a>
   <a href="#skills" data-section="skills"><span class="ico">⚡</span>{{t.nav_skills}}</a>
   <a href="#projects" data-section="projects"><span class="ico">💼</span>{{t.nav_projects}}</a>
+  <a href="#visual-lab" data-section="visual-lab"><span class="ico">✨</span>{{'جلوه‌ها' if lang=='fa' else 'Visuals'}}</a>
   <a href="#contact" data-section="contact"><span class="ico">✉️</span>{{t.nav_contact}}</a>
 </div>
 
@@ -1289,6 +1589,98 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </div>
 </section>
+
+
+<!-- 100 NEW VISIBLE FEATURES: visual lab showcase -->
+<section id="visual-lab" class="visual-lab-section">
+  <div class="section-tag">07 — {{'آزمایشگاه جلوه‌های بصری' if lang=='fa' else 'VISUAL EXPERIENCE LAB'}}</div>
+  <h2 class="section-title">{{'۱۰۰ قابلیت' if lang=='fa' else '100 Visual'}} <span class="accent">{{'نمایشی' if lang=='fa' else 'Experiences'}}</span></h2>
+  <p class="section-sub">{{'تمام ۱۰۰ قابلیت در همین صفحه قابل مشاهده‌اند؛ هر کارت یک پیش‌نمایش گرافیکی مستقل دارد.' if lang=='fa' else 'All 100 features are displayed on this page, each with its own visual preview.'}}</p>
+  <div class="fx-toolbar">
+    <label class="fx-search-wrap">
+      <span aria-hidden="true">⌕</span>
+      <input id="fxSearch" type="search" placeholder="{{'جست‌وجو میان ۱۰۰ قابلیت...' if lang=='fa' else 'Search 100 visual features...'}}" autocomplete="off">
+    </label>
+    <div class="fx-result-count" id="fxResultCount">100 / 100</div>
+  </div>
+  <div class="fx-filter-row" id="fxFilters">
+    <button type="button" class="active" data-fx-filter="all">{{'همهٔ ۱۰۰ مورد' if lang=='fa' else 'All 100'}}</button>
+    {% for g in feature_groups %}
+    <button type="button" data-fx-filter="{{g.id}}">{{g.title if lang=='fa' else g.title_en}}</button>
+    {% endfor %}
+  </div>
+  {% for g in feature_groups %}
+  <div class="fx-group" data-fx-group="{{g.id}}">
+    <div class="fx-group-heading">
+      <span class="fx-group-index">0{{loop.index}}</span>
+      <div>
+        <h3>{{g.title if lang=='fa' else g.title_en}}</h3>
+        <p>{{'۱۰ قابلیت مستقل با پیش‌نمایش روشن و قابل مشاهده' if lang=='fa' else '10 distinct features with visible live-style previews'}}</p>
+      </div>
+      <span class="fx-group-total">10 / 100</span>
+    </div>
+    <div class="fx-grid">
+      {% for f in g['items'] %}
+      <article class="fx-card fx-variant-{{f.number % 10}}" data-fx-card data-fx-group-id="{{g.id}}"
+        data-fx-search="{{(f.title ~ ' ' ~ f.title_en ~ ' ' ~ f.desc ~ ' ' ~ f.desc_en)|e}}" style="--fx-seed:{{f.number}}">
+        <div class="fx-card-top">
+          <span class="fx-number">{{'%02d'|format(f.number)}}</span>
+          <span class="fx-mini-status"><i></i>{{'فعال' if lang=='fa' else 'LIVE PREVIEW'}}</span>
+        </div>
+        <div class="fx-preview fx-preview-{{g.kind}}">
+          {% if g.kind == 'scene' %}
+            <div class="scene-orb"></div><div class="scene-ring"></div>
+            <div class="scene-wave"></div><div class="scene-stars"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="scene-cube"></div><div class="scene-beam"></div>
+          {% elif g.kind == 'identity' %}
+            <div class="id-orbit id-orbit-a"></div><div class="id-orbit id-orbit-b"></div>
+            <div class="id-avatar">A</div><div class="id-name">AMIN</div>
+            <div class="id-lines"><i></i><i></i><i></i></div><span class="id-chip">PROFILE / 0{{f.number}}</span>
+          {% elif g.kind == 'layout' %}
+            <div class="layout-mini"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="layout-float">{{'LIVE' if lang=='en' else 'نمای زنده'}}</div>
+          {% elif g.kind == 'project' %}
+            <div class="project-browser"><div class="browser-dots"><i></i><i></i><i></i></div>
+              <div class="browser-hero"></div><div class="browser-lines"><i></i><i></i><i></i></div>
+              <div class="browser-chip">{{'PROJECT' if lang=='en' else 'پروژه'}}</div></div>
+          {% elif g.kind == 'data' %}
+            <div class="data-ring"><span>{{(f.number * 7) % 100}}%</span></div>
+            <div class="data-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="data-spark"></div>
+          {% elif g.kind == 'interaction' %}
+            <button class="fx-demo-button" type="button" data-fx-demo>{{'لمس کن' if lang=='fa' else 'Tap me'}}</button>
+            <div class="interaction-pills"><i></i><i></i><i></i></div>
+            <div class="interaction-toggle"><span></span></div>
+          {% elif g.kind == 'social' %}
+            <div class="social-avatars"><i>A</i><i>M</i><i>N</i><i>+</i></div>
+            <div class="social-stars">★★★★★</div><div class="social-quote">“{{'همکاری عالی' if lang=='fa' else 'Great work'}}”</div>
+          {% elif g.kind == 'contact' %}
+            <div class="contact-orbit"><i>✉</i><b>↗</b><em>⌁</em></div>
+            <div class="contact-lines"><i></i><i></i></div>
+            <span class="contact-live">● {{'در دسترس' if lang=='fa' else 'AVAILABLE'}}</span>
+          {% elif g.kind == 'art' %}
+            <div class="art-blob art-blob-a"></div><div class="art-blob art-blob-b"></div>
+            <div class="art-grid"></div><div class="art-scan"></div><span class="art-glint">✦</span>
+          {% elif g.kind == 'device' %}
+            <div class="device-laptop"><div class="device-screen"><i></i><i></i><i></i></div></div>
+            <div class="device-phone"><i></i><b></b></div>
+          {% endif %}
+        </div>
+        <div class="fx-card-copy">
+          <h4>{{f.title if lang=='fa' else f.title_en}}</h4>
+          <p>{{f.desc if lang=='fa' else f.desc_en}}</p>
+        </div>
+        {% if g.kind == 'interaction' and f.number in [55,56,57,58,60] %}
+        <button type="button" class="fx-card-action" data-fx-toggle>{{'نمایش تعامل' if lang=='fa' else 'Try interaction'}} <span>↗</span></button>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <div class="fx-empty" id="fxEmpty" hidden>{{'موردی با این عبارت پیدا نشد.' if lang=='fa' else 'No matching feature found.'}}</div>
+</section>
+
 
 <!-- FEATURE 20: Dedicated Contact -->
 <section id="contact">
@@ -1787,7 +2179,7 @@ if (btt) btt.addEventListener('click', function(){
 });
 
 /* ---------- Nav active section ---------- */
-var sections = ['hero','about','skills','experience','projects','testimonials','contact'];
+var sections = ['hero','about','skills','experience','projects','visual-lab','testimonials','contact'];
 var navLinks = document.querySelectorAll('nav a.nav-link[href^="#"]');
 var mobileLinks = document.querySelectorAll('.mobile-nav a[data-section]');
 
@@ -2138,6 +2530,78 @@ if (ml && !IS_TOUCH && !REDUCED){
   });
 }
 
+
+/* ---------- 100-feature lab: delegated filters and lightweight interactions ---------- */
+var fxSection = document.getElementById('visual-lab');
+if (fxSection){
+  var fxSearch = document.getElementById('fxSearch');
+  var fxFilters = document.getElementById('fxFilters');
+  var fxCount = document.getElementById('fxResultCount');
+  var fxEmpty = document.getElementById('fxEmpty');
+  var fxCards = Array.prototype.slice.call(fxSection.querySelectorAll('[data-fx-card]'));
+  var fxActiveGroup = 'all';
+  function updateFxCards(){
+    var q = (fxSearch && fxSearch.value ? fxSearch.value : '').trim().toLocaleLowerCase();
+    var shown = 0;
+    fxCards.forEach(function(card){
+      var groupOk = fxActiveGroup === 'all' || card.dataset.fxGroupId === fxActiveGroup;
+      var text = (card.dataset.fxSearch || '').toLocaleLowerCase();
+      var searchOk = !q || text.indexOf(q) !== -1;
+      var visible = groupOk && searchOk;
+      card.classList.toggle('is-filtered', !visible);
+      if (visible) shown++;
+    });
+    Array.prototype.forEach.call(fxSection.querySelectorAll('[data-fx-group]'), function(group){
+      var hasVisible = group.querySelector('[data-fx-card]:not(.is-filtered)');
+      group.hidden = !hasVisible;
+    });
+    if (fxCount) fxCount.textContent = shown + ' / 100';
+    if (fxEmpty) fxEmpty.hidden = shown !== 0;
+  }
+  if (fxSearch) fxSearch.addEventListener('input', updateFxCards, {passive:true});
+  if (fxFilters) fxFilters.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-fx-filter]');
+    if (!btn) return;
+    fxActiveGroup = btn.dataset.fxFilter || 'all';
+    Array.prototype.forEach.call(fxFilters.querySelectorAll('button'), function(b){
+      b.classList.toggle('active', b === btn);
+    });
+    updateFxCards();
+  });
+  fxSection.addEventListener('click', function(e){
+    var demo = e.target.closest('[data-fx-demo]');
+    var toggle = e.target.closest('[data-fx-toggle]');
+    if (demo){
+      var host = demo.closest('.fx-card');
+      if (host){
+        host.classList.toggle('is-active');
+        demo.textContent = host.classList.contains('is-active') ? (LANG === 'fa' ? 'فعال شد ✓' : 'Activated ✓') : (LANG === 'fa' ? 'لمس کن' : 'Tap me');
+      }
+    }
+    if (toggle){
+      var card = toggle.closest('.fx-card');
+      if (card){
+        card.classList.toggle('is-active');
+        toggle.setAttribute('aria-pressed', card.classList.contains('is-active') ? 'true' : 'false');
+      }
+    }
+  });
+  updateFxCards();
+}
+
+/* Low-cost mobile safeguards: avoid running decorative interaction loops in background. */
+if (IS_TOUCH || REDUCED){
+  var motionRoot = document.documentElement;
+  motionRoot.classList.add('low-motion-device');
+}
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden){
+    document.documentElement.classList.add('page-paused');
+  } else {
+    document.documentElement.classList.remove('page-paused');
+  }
+});
+
 })();
 """
 
@@ -2155,6 +2619,7 @@ def index():
         lang=lang,
         t=TRANSLATIONS[lang],
         r=RESUME[lang],
+        feature_groups=FEATURE_GROUPS,
         css=MAIN_CSS,
         js=MAIN_JS,
     )
